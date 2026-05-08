@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run Screening | ASD Screening System</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i data-lucide="brain-circuit" style="color: var(--accent-primary);"></i>
+            SPECTRA
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard.html" class="nav-link">Dashboard</a>
+            <a href="/students.html" class="nav-link">Students</a>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in" style="max-width: 800px;">
+        <div class="flex justify-between align-center mb-2">
+            <div>
+                <h1 class="text-gradient mb-1">Clinical Assessment Wizard</h1>
+                <p class="text-secondary" id="screening-student-info">Evaluating: Loading...</p>
+            </div>
+            <a href="/students.html" class="btn btn-secondary"><i data-lucide="arrow-left"></i> Abort</a>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar mb-4">
+            <div id="screening-progress" class="progress-fill" style="width: 25%;"></div>
+        </div>
+
+        <div class="glass-panel relative" style="min-height: 400px;">
+            <div id="error-alert" class="badge badge-danger mb-2" style="display: none; width: 100%; text-align:center;">Please answer all required questions to proceed.</div>
+        
+            <!-- Step 1: Observer Details -->
+            <div id="step-observer" class="step-container active">
+                <h2 class="mb-4"><i data-lucide="user" style="vertical-align:-4px"></i> Session Context</h2>
+                <div class="form-group">
+                    <label class="form-label" for="observer-name">Observer Name / Role (e.g. Dr. Smith)</label>
+                    <input type="text" id="observer-name" class="form-control" placeholder="Enter observer details" required>
+                </div>
+                <div class="flex" style="justify-content: flex-end; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="nextStep('step-core')">Begin AQ-10 Core <i data-lucide="arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 2: Core AQ10 Questions -->
+            <div id="step-core" class="step-container">
+                <h2 class="mb-1"><i data-lucide="clipboard-list" style="vertical-align:-4px"></i> AQ-10 Core Assessment</h2>
+                <p class="text-secondary mb-4" style="font-size:0.875rem;">Observe the child's behaviors relative to peers of the same chronological age.</p>
+                <form id="aq10-form">
+                    <!-- JS will populate these -->
+                    <div id="aq10-questions"></div>
+                </form>
+                <div class="flex" style="justify-content: space-between; margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="prevStep('step-observer')"><i data-lucide="arrow-left"></i> Back</button>
+                    <button class="btn btn-primary" onclick="submitCoreAndGetAdaptive()">Process Inference <i data-lucide="cpu"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3: Adaptive Follow-up based on SHAP -->
+            <div id="step-adaptive" class="step-container">
+                <h2 class="mb-1 text-gradient"><i data-lucide="zap" style="vertical-align:-4px"></i> AI-Adaptive Follow-up</h2>
+                <p class="text-secondary mb-4" style="font-size:0.875rem;">The underlying neural engine has identified distinct behavioral markers. Please address these targeted questions.</p>
+                
+                <div id="shap-preview" class="mb-4" style="background:rgba(0,0,0,0.2); padding:1rem; border-radius:var(--radius-md);">
+                    <h4 class="mb-2" style="font-size:0.875rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-secondary);">Top Feature Markers Detected</h4>
+                    <div id="shap-bars"></div>
+                </div>
+
+                <form id="adaptive-form">
+                    <div id="adaptive-questions"></div>
+                </form>
+                <div class="flex" style="justify-content: space-between; margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="prevStep('step-core')"><i data-lucide="arrow-left"></i> Back</button>
+                    <button class="btn btn-primary" onclick="submitAdaptiveAndGetFollowup()">Continue <i data-lucide="arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 4: Final Risk Protocol -->
+            <div id="step-protocol" class="step-container">
+                <h2 class="mb-4"><i data-lucide="shield-alert" style="vertical-align:-4px"></i> Risk Protocol Verification</h2>
+                <form id="protocol-form">
+                    <div id="protocol-questions"></div>
+                </form>
+                <div class="flex" style="justify-content: space-between; margin-top: 2rem;">
+                    <button class="btn btn-secondary" onclick="prevStep('step-adaptive')"><i data-lucide="arrow-left"></i> Back</button>
+                    <button class="btn btn-primary" style="background:var(--success)" onclick="finalizeScreening()">Finalize & Save <i data-lucide="save"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 5: Processing / Result Presentation -->
+            <div id="step-result" class="step-container text-center" style="padding: 2rem 0;">
+                <div id="loading-spinner" style="margin: 2rem 0;">
+                    <i data-lucide="loader-2" class="spin" style="width: 48px; height: 48px; color: var(--accent-primary); animation: spin 2s linear infinite;"></i>
+                    <p class="mt-2 text-secondary">Finalising Assessment Protocol...</p>
+                </div>
+                <div id="result-content" style="display: none;">
+                    <i id="result-icon" data-lucide="check-circle" style="width: 64px; height: 64px; margin-bottom: 1rem;"></i>
+                    <h1 id="result-risk-level" class="text-gradient mb-1">HIGH RISK</h1>
+                    <p class="text-secondary mb-4">Risk Probability: <strong id="result-prob" style="color:var(--text-primary);">0%</strong></p>
+                    <p class="mb-4" style="font-size:0.875rem; color: var(--text-secondary);">Model Uncertainty: <span id="result-conf" style="color:var(--text-primary); font-weight:600;"></span> &nbsp;|&nbsp; Next Evaluation: <span id="result-date" style="color:var(--accent-primary); font-weight:600;"></span></p>
+
+                    <div id="result-reason-summary" style="margin: 0 auto 1rem; max-width: 680px; text-align: left; padding: 1rem 1.25rem; background: rgba(0,0,0,0.04); border-radius: 12px; border-left: 4px solid var(--accent-primary);">
+                        <h3 style="margin: 0 0 0.5rem 0; font-size: 1rem; color: var(--text-primary);">Main reasons for this result</h3>
+                        <p id="result-reason-text" style="margin: 0; color: var(--text-secondary); font-size: 0.95rem;">The strongest model signals will appear here after inference.</p>
+                    </div>
+
+                    <div id="shap-explanation-panel" style="display: none; margin: 0 auto 1.5rem; max-width: 680px; text-align: left;"></div>
+                    <div id="result-recommendations-panel" style="display: none; margin: 0 auto 1.5rem; max-width: 680px; text-align: left;"></div>
+
+                    <a id="btn-return-profile" href="/students.html" class="btn btn-primary">Return to Student Profile</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inline styles for spinner -->
+    <style>@keyframes spin { 100% { transform: rotate(360deg); } } .mt-2{margin-top:0.5rem;}</style>
+    
+    <script src="/js/app.js?v=2"></script>
+    <script>
+        lucide.createIcons();
+        document.addEventListener('DOMContentLoaded', () => {
+            requireAuth();
+            initScreeningWizard();
+        });
+    </script>
+</body>
+</html>

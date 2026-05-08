@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASD Screening System | Login</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="glass-panel auth-box text-center">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 2rem;">
+                <i data-lucide="brain-circuit" style="color: var(--accent-primary); width: 32px; height: 32px;"></i>
+                <h2 style="margin-bottom: 0;">SPECTRA</h2>
+            </div>
+            
+            <p class="text-secondary mb-4">A unified collaborative screening environment for Parents, Teachers, and Doctors.</p>
+            
+            <!-- Login Form -->
+            <form id="login-form">
+                <div class="form-group" style="text-align: left;">
+                    <label class="form-label" for="username">Username</label>
+                    <input type="text" id="username" class="form-control" autocomplete="username" required>
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-control" autocomplete="current-password" required>
+                </div>
+                
+                <div id="login-error" class="mb-2" style="color: var(--danger); display: none; font-size: 0.875rem;"></div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    Sign In <i data-lucide="arrow-right"></i>
+                </button>
+            </form>
+            
+            <div style="margin-top: 2rem; font-size: 0.875rem;">
+                Don't have an account? <a href="#" id="toggle-register" style="color: var(--accent-primary); text-decoration: none;">Create one</a>
+            </div>
+        </div>
+        
+        <!-- Register Form (Hidden initially) -->
+        <div class="glass-panel auth-box text-center" id="register-box" style="display: none;">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 2rem;">
+                <i data-lucide="user-plus" style="color: var(--accent-secondary); width: 32px; height: 32px;"></i>
+                <h2 style="margin-bottom: 0;">Register</h2>
+            </div>
+            <form id="register-form">
+                <div class="form-group" style="text-align: left;">
+                    <label class="form-label" for="reg-username">Username</label>
+                    <input type="text" id="reg-username" class="form-control" required>
+                </div>
+                <div class="form-group" style="text-align: left;">
+                    <label class="form-label" for="reg-password">Password</label>
+                    <input type="password" id="reg-password" class="form-control" required>
+                </div>
+                
+                <div id="reg-error" class="mb-2" style="color: var(--danger); display: none; font-size: 0.875rem;"></div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; background: var(--accent-secondary)">
+                    Create Account
+                </button>
+            </form>
+            <div style="margin-top: 2rem; font-size: 0.875rem;">
+                Already have an account? <a href="#" id="toggle-login" style="color: var(--accent-secondary); text-decoration: none;">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js?v=2"></script>
+    <script>
+        lucide.createIcons();
+        
+        // Form Toggle Logic
+        document.getElementById('toggle-register').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.querySelector('.auth-box').style.display = 'none';
+            document.getElementById('register-box').style.display = 'block';
+        });
+        
+        document.getElementById('toggle-login').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('register-box').style.display = 'none';
+            document.querySelector('.auth-box').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

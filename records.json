@@ -1,0 +1,667 @@
+{
+    "1": [
+        {
+            "timestamp": "2026-03-01 21:30:52",
+            "observer": "1",
+            "risk_percent": 0.11999999731779099,
+            "risk_level": "LOW",
+            "confidence": 99.7699966430664,
+            "next_screening_date": "2026-03-15",
+            "answers": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+            ],
+            "shap_top_features": [
+                "A7",
+                "A3",
+                "A8"
+            ],
+            "adaptive_responses": {
+                "A7": [
+                    1
+                ],
+                "A3": [
+                    1
+                ],
+                "A8": [
+                    1
+                ]
+            },
+            "followup": {
+                "behavior_change": 1
+            }
+        },
+        {
+            "timestamp": "2026-03-21 10:56:41",
+            "observer": "1",
+            "risk_percent": 100.0,
+            "risk_level": "HIGH",
+            "confidence": 100.0,
+            "next_screening_date": "2026-03-27",
+            "answers": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+            ],
+            "age": 4,
+            "sex": 1,
+            "jaundice": 0,
+            "family_history": 0,
+            "shap_top_features": [
+                "A6",
+                "A9",
+                "A7"
+            ],
+            "adaptive_responses": {
+                "A6": [
+                    0,
+                    0
+                ],
+                "A9": [
+                    0,
+                    1
+                ],
+                "A7": [
+                    0,
+                    0
+                ]
+            },
+            "followup": {
+                "eye_contact": 1,
+                "name_response": 1,
+                "repetitive_motion": 1,
+                "meltdowns": 1
+            }
+        },
+        {
+            "timestamp": "2026-03-21 11:04:39",
+            "observer": "0",
+            "risk_percent": 100.0,
+            "risk_level": "HIGH",
+            "confidence": 100.0,
+            "next_screening_date": "2026-03-27",
+            "answers": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+            ],
+            "age": 5,
+            "sex": 1,
+            "jaundice": 0,
+            "family_history": 0,
+            "shap_top_features": [
+                "A6",
+                "A9",
+                "A7"
+            ],
+            "adaptive_responses": {
+                "A6": [
+                    0,
+                    0
+                ],
+                "A9": [
+                    0,
+                    0
+                ],
+                "A7": [
+                    0,
+                    0
+                ]
+            },
+            "followup": {
+                "eye_contact": 0,
+                "name_response": 0,
+                "repetitive_motion": 0,
+                "meltdowns": 0
+            }
+        },
+        {
+            "timestamp": "2026-03-21 11:07:41",
+            "observer": "P",
+            "risk_percent": 100.0,
+            "risk_level": "HIGH",
+            "confidence": 100.0,
+            "next_screening_date": "2026-03-27",
+            "answers": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+            ],
+            "age": 5,
+            "sex": 1,
+            "jaundice": 1,
+            "family_history": 1,
+            "shap_top_features": [
+                "A6",
+                "A9",
+                "A7"
+            ],
+            "adaptive_responses": {
+                "A6": [
+                    1,
+                    1
+                ],
+                "A9": [
+                    1,
+                    1
+                ],
+                "A7": [
+                    1,
+                    1
+                ]
+            },
+            "followup": {
+                "eye_contact": 1,
+                "name_response": 1,
+                "repetitive_motion": 1,
+                "meltdowns": 1
+            }
+        }
+    ],
+    "2": [
+        {
+            "timestamp": "2026-03-02 13:14:32",
+            "observer": "0",
+            "risk_percent": 0.019999999552965164,
+            "risk_level": "LOW",
+            "confidence": 99.97000122070312,
+            "next_screening_date": "2026-03-16",
+            "answers": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1
+            ],
+            "shap_top_features": [
+                "A7",
+                "A3",
+                "A5"
+            ],
+            "adaptive_responses": {
+                "A7": [
+                    0
+                ],
+                "A3": [
+                    0
+                ],
+                "A5": [
+                    0
+                ]
+            },
+            "followup": {
+                "behavior_change": 0
+            }
+        },
+        {
+            "timestamp": "2026-03-21 11:05:16",
+            "observer": "N",
+            "risk_percent": 0.0,
+            "risk_level": "LOW",
+            "confidence": 100.0,
+            "next_screening_date": "2026-04-04",
+            "answers": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "age": 5,
+            "sex": 0,
+            "jaundice": 0,
+            "family_history": 0,
+            "shap_top_features": [],
+            "adaptive_responses": {},
+            "followup": {
+                "behavior_change": 0,
+                "regression": 0
+            }
+        }
+    ],
+    "3": [
+        {
+            "timestamp": "2026-03-16 06:02:50",
+            "observer": "1",
+            "risk_percent": 10.899999618530273,
+            "risk_level": "LOW",
+            "confidence": 78.19999694824219,
+            "next_screening_date": "2026-03-30",
+            "answers": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1,
+                1,
+                1
+            ],
+            "shap_top_features": [
+                "A9",
+                "A7",
+                "A8"
+            ],
+            "adaptive_responses": {
+                "A9": [
+                    1
+                ],
+                "A7": [
+                    1
+                ],
+                "A8": [
+                    1
+                ]
+            },
+            "followup": {
+                "behavior_change": 1
+            }
+        },
+        {
+            "timestamp": "2026-03-21 11:06:20",
+            "observer": "P",
+            "risk_percent": 0.4300000071525574,
+            "risk_level": "LOW",
+            "confidence": 99.13999938964844,
+            "next_screening_date": "2026-04-04",
+            "answers": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+            ],
+            "age": 5,
+            "sex": 1,
+            "jaundice": 0,
+            "family_history": 1,
+            "shap_top_features": [
+                "A9",
+                "A7",
+                "A3"
+            ],
+            "adaptive_responses": {
+                "A9": [
+                    1
+                ],
+                "A7": [
+                    0
+                ],
+                "A3": [
+                    1
+                ]
+            },
+            "followup": {
+                "behavior_change": 0,
+                "regression": 1
+            }
+        }
+    ],
+    "4": [
+        {
+            "timestamp": "2026-03-16 06:06:09",
+            "observer": "1",
+            "risk_percent": 0.0,
+            "risk_level": "LOW",
+            "confidence": 100.0,
+            "next_screening_date": "2026-03-30",
+            "answers": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1
+            ],
+            "shap_top_features": [
+                "A8",
+                "A10",
+                "Age"
+            ],
+            "adaptive_responses": {
+                "A8": [
+                    1
+                ],
+                "A10": [
+                    1
+                ],
+                "Age": []
+            },
+            "followup": {
+                "behavior_change": 1
+            }
+        }
+    ],
+    "6": [
+        {
+            "timestamp": "2026-03-16 06:10:10",
+            "observer": "1",
+            "risk_percent": 0.11999999731779099,
+            "risk_level": "LOW",
+            "confidence": 99.7699966430664,
+            "next_screening_date": "2026-03-30",
+            "answers": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+            ],
+            "shap_top_features": [
+                "A7",
+                "A3",
+                "A8"
+            ],
+            "adaptive_responses": {
+                "A7": [
+                    1
+                ],
+                "A3": [
+                    1
+                ],
+                "A8": [
+                    1
+                ]
+            },
+            "followup": {
+                "behavior_change": 1
+            }
+        }
+    ],
+    "9": [
+        {
+            "timestamp": "2026-03-16 06:11:25",
+            "observer": "2",
+            "risk_percent": 0.0,
+            "risk_level": "LOW",
+            "confidence": 100.0,
+            "next_screening_date": "2026-03-30",
+            "answers": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "shap_top_features": [
+                "Age"
+            ],
+            "adaptive_responses": {
+                "Age": []
+            },
+            "followup": {
+                "behavior_change": 0
+            }
+        }
+    ],
+    "10": [
+        {
+            "timestamp": "2026-03-16 06:28:39",
+            "observer": "1",
+            "risk_percent": 0.4300000071525574,
+            "risk_level": "LOW",
+            "confidence": 99.13999938964844,
+            "next_screening_date": "2026-03-30",
+            "answers": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+            ],
+            "shap_top_features": [
+                "A9",
+                "A7",
+                "A3"
+            ],
+            "adaptive_responses": {
+                "A9": [
+                    0
+                ],
+                "A7": [
+                    1
+                ],
+                "A3": [
+                    0
+                ]
+            },
+            "followup": {
+                "behavior_change": 0
+            }
+        }
+    ],
+    "11": [
+        {
+            "timestamp": "2026-03-16 06:50:05",
+            "observer": "1",
+            "risk_percent": 0.10999999940395355,
+            "risk_level": "LOW",
+            "confidence": 99.77999877929688,
+            "next_screening_date": "2026-03-30",
+            "answers": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1,
+                1,
+                1
+            ],
+            "shap_top_features": [
+                "A9",
+                "A8",
+                "A5"
+            ],
+            "adaptive_responses": {
+                "A9": [
+                    1
+                ],
+                "A8": [
+                    0
+                ],
+                "A5": [
+                    1
+                ]
+            },
+            "followup": {
+                "behavior_change": 0
+            }
+        }
+    ],
+    "test1": [
+        {
+            "timestamp": "2026-03-21 11:15:06",
+            "observer": "P",
+            "risk_percent": 23.559999465942383,
+            "risk_level": "LOW",
+            "confidence": 52.880001068115234,
+            "next_screening_date": "2026-04-04",
+            "answers": [
+                1,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                0
+            ],
+            "age": 8,
+            "sex": 1,
+            "jaundice": 0,
+            "family_history": 1,
+            "shap_top_features": [
+                "A7",
+                "A6",
+                "A9"
+            ],
+            "adaptive_responses": {
+                "A7": [
+                    0
+                ],
+                "A6": [
+                    0
+                ],
+                "A9": [
+                    0
+                ]
+            },
+            "followup": {
+                "behavior_change": 0,
+                "regression": 0
+            }
+        },
+        {
+            "timestamp": "2026-03-23 13:00:05",
+            "observer": "P",
+            "risk_percent": 0.4300000071525574,
+            "risk_level": "LOW",
+            "confidence": 99.13999938964844,
+            "next_screening_date": "2026-04-06",
+            "answers": [
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1,
+                0
+            ],
+            "age": 6,
+            "sex": 1,
+            "jaundice": 0,
+            "family_history": 1,
+            "shap_top_features": [
+                "A9",
+                "A7",
+                "A3"
+            ],
+            "adaptive_responses": {
+                "A9": [
+                    1
+                ],
+                "A7": [
+                    1
+                ],
+                "A3": [
+                    0
+                ]
+            },
+            "followup": {
+                "behavior_change": 0,
+                "regression": 1
+            }
+        }
+    ],
+    "CHILD-001": [
+        {
+            "timestamp": "2026-03-25 13:11:37",
+            "observer": "Parent",
+            "risk_percent": 5.0,
+            "risk_level": "LOW",
+            "confidence": 90.0,
+            "next_screening_date": "2026-04-08",
+            "answers": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "age": 3,
+            "sex": 1,
+            "jaundice": 0,
+            "family_history": 0,
+            "shap_top_features": [
+                "A1"
+            ],
+            "adaptive_responses": {
+                "A1": [
+                    0
+                ]
+            },
+            "followup": {
+                "behavior_change": 0,
+                "regression": 0
+            }
+        }
+    ]
+}

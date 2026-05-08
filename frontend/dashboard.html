@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ASD Screening System</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i data-lucide="brain-circuit" style="color: var(--accent-primary);"></i>
+            SPECTRA
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard.html" class="nav-link active">Dashboard</a>
+            <a href="/students.html" class="nav-link">Students</a>
+            <button id="logout-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                <i data-lucide="log-out" style="width: 16px; height: 16px;"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+        <div class="flex justify-between align-center mb-4">
+            <div>
+                <h1 class="text-gradient">Clinical Dashboard</h1>
+                <p class="text-secondary" id="welcome-msg">Welcome back</p>
+            </div>
+            <a href="/students.html" class="btn btn-primary">
+                <i data-lucide="plus"></i> New Screening
+            </a>
+        </div>
+
+        <!-- Global Stats Cards -->
+        <div class="grid-cards">
+            <div class="glass-panel stat-card">
+                <div class="flex justify-between align-center text-secondary mb-1">
+                    <span class="stat-label">Total Screenings</span>
+                    <i data-lucide="users"></i>
+                </div>
+                <div class="stat-value" id="stat-total">0</div>
+            </div>
+            
+            <div class="glass-panel stat-card risk-high">
+                <div class="flex justify-between align-center text-secondary mb-1">
+                    <span class="stat-label">High Risk</span>
+                    <i data-lucide="alert-triangle" style="color: var(--danger)"></i>
+                </div>
+                <div class="stat-value" id="stat-high">0</div>
+            </div>
+
+            <div class="glass-panel stat-card risk-mod">
+                <div class="flex justify-between align-center text-secondary mb-1">
+                    <span class="stat-label">Moderate Risk</span>
+                    <i data-lucide="activity" style="color: var(--warning)"></i>
+                </div>
+                <div class="stat-value" id="stat-mod">0</div>
+            </div>
+
+            <div class="glass-panel stat-card risk-low">
+                <div class="flex justify-between align-center text-secondary mb-1">
+                    <span class="stat-label">Low Risk</span>
+                    <i data-lucide="check-circle" style="color: var(--success)"></i>
+                </div>
+                <div class="stat-value" id="stat-low">0</div>
+            </div>
+        </div>
+
+        <!-- Recent Screenings Table -->
+        <h3 class="mb-2">Recent Screenings</h3>
+        <div class="glass-panel" style="padding: 0; overflow-x: auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Student Name</th>
+                        <th>Risk Level</th>
+                        <th>Uncertainty</th>
+                        <th>Observer</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="recent-screenings-body">
+                    <!-- Populated by JS -->
+                    <tr><td colspan="6" style="text-align:center; padding: 2rem;">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="/js/app.js?v=2"></script>
+    <script>
+        lucide.createIcons();
+        document.addEventListener('DOMContentLoaded', () => {
+            requireAuth();
+            loadDashboard();
+        });
+    </script>
+</body>
+</html>

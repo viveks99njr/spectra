@@ -1,0 +1,54 @@
+AUTISM RISK SCREENING REPORT
+────────────────────────────────────────────────────────────
+Child ID       : 1
+Observer       : 0
+Timestamp      : 2026-03-21 11:04:39
+────────────────────────────────────────────────────────────
+PREDICTION SUMMARY
+────────────────────────────────────────────────────────────
+Risk Probability  : 100.00%
+Risk Level        : HIGH
+Model Confidence  : 100.00%
+Next Screening    : 2026-03-27
+Change vs. Last   : +0.00%  ↓ DECREASED
+────────────────────────────────────────────────────────────
+TOP CONTRIBUTING FEATURES (SHAP)
+────────────────────────────────────────────────────────────
+  A6          SHAP=+1.6432   → RISK UP
+  A9          SHAP=+1.3855   → RISK UP
+  A7          SHAP=+1.2869   → RISK UP
+  A2          SHAP=+1.2002   → RISK UP
+  A8          SHAP=+1.1829   → RISK UP
+  A3          SHAP=+1.1054   → RISK UP
+  A4          SHAP=+1.0298   → RISK UP
+  A10         SHAP=+0.9988   → RISK UP
+  A5          SHAP=+0.9907   → RISK UP
+  A1          SHAP=+0.9669   → RISK UP
+────────────────────────────────────────────────────────────
+ADAPTIVE FOLLOW-UP RESPONSES
+────────────────────────────────────────────────────────────
+  A6:
+    No
+    No
+  A9:
+    No
+    No
+  A7:
+    No
+    No
+────────────────────────────────────────────────────────────
+RISK-BASED FOLLOW-UP
+────────────────────────────────────────────────────────────
+  eye_contact                 : No
+  name_response               : No
+  repetitive_motion           : No
+  meltdowns                   : No
+────────────────────────────────────────────────────────────
+DISCLAIMER
+────────────────────────────────────────────────────────────
+This tool is intended to assist — not replace — professional
+clinical diagnosis. Please consult a qualified specialist for
+a formal evaluation.
+────────────────────────────────────────────────────────────
+SHAP Chart  : reports\shap_1_20260321_110430.png
+Trend Chart : reports\trend_1_20260321_110439.png

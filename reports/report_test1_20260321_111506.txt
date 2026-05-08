@@ -1,0 +1,47 @@
+AUTISM RISK SCREENING REPORT
+────────────────────────────────────────────────────────────
+Child ID       : test1
+Observer       : P
+Timestamp      : 2026-03-21 11:15:06
+────────────────────────────────────────────────────────────
+PREDICTION SUMMARY
+────────────────────────────────────────────────────────────
+Risk Probability  : 23.56%
+Risk Level        : LOW
+Model Confidence  : 52.88%
+Next Screening    : 2026-04-04
+────────────────────────────────────────────────────────────
+TOP CONTRIBUTING FEATURES (SHAP)
+────────────────────────────────────────────────────────────
+  A10         SHAP=-2.6141   → RISK DOWN
+  A3          SHAP=-2.3645   → RISK DOWN
+  A8          SHAP=-1.8388   → RISK DOWN
+  A2          SHAP=-1.7905   → RISK DOWN
+  A7          SHAP=+1.7026   → RISK UP
+  A6          SHAP=+1.5515   → RISK UP
+  A9          SHAP=+1.3855   → RISK UP
+  A4          SHAP=+1.1715   → RISK UP
+  A5          SHAP=+1.0231   → RISK UP
+  A1          SHAP=+0.8755   → RISK UP
+────────────────────────────────────────────────────────────
+ADAPTIVE FOLLOW-UP RESPONSES
+────────────────────────────────────────────────────────────
+  A7:
+    No
+  A6:
+    No
+  A9:
+    No
+────────────────────────────────────────────────────────────
+RISK-BASED FOLLOW-UP
+────────────────────────────────────────────────────────────
+  behavior_change             : No
+  regression                  : No
+────────────────────────────────────────────────────────────
+DISCLAIMER
+────────────────────────────────────────────────────────────
+This tool is intended to assist — not replace — professional
+clinical diagnosis. Please consult a qualified specialist for
+a formal evaluation.
+────────────────────────────────────────────────────────────
+SHAP Chart  : reports\shap_test1_20260321_111455.png

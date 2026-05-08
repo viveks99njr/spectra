@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students | ASD Screening System</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i data-lucide="brain-circuit" style="color: var(--accent-primary);"></i>
+            SPECTRA
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard.html" class="nav-link">Dashboard</a>
+            <a href="/students.html" class="nav-link active">Students</a>
+            <button id="logout-btn" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                <i data-lucide="log-out" style="width: 16px; height: 16px;"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="container animate-fade-in">
+        <div class="flex justify-between align-center mb-4">
+            <div>
+                <h1 class="text-gradient">Student Directory</h1>
+                <p class="text-secondary">Manage student profiles and initiate screenings</p>
+            </div>
+            <button id="add-student-btn" class="btn btn-primary">
+                <i data-lucide="user-plus"></i> Add Student
+            </button>
+        </div>
+
+        <!-- Add Student Modal (hidden inline for simplicity) -->
+        <div id="add-student-panel" class="glass-panel mb-4 text-left" style="display: none;">
+            <div class="flex justify-between align-center mb-2">
+                <h3>New Student Profile</h3>
+                <i data-lucide="x" style="cursor: pointer; color: var(--text-secondary);" onclick="document.getElementById('add-student-panel').style.display='none'"></i>
+            </div>
+            <form id="student-form" class="grid-cards">
+                <div class="form-group">
+                    <label class="form-label" for="fname">First Name</label>
+                    <input type="text" id="fname" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="lname">Last Name</label>
+                    <input type="text" id="lname" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="age">Age</label>
+                    <input type="number" id="age" min="1" max="18" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="sex">Sex</label>
+                    <select id="sex" class="form-control" required style="appearance: none;">
+                        <option value="1">Male</option>
+                        <option value="0">Female</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="jaundice">Jaundice at birth?</label>
+                    <select id="jaundice" class="form-control" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="family">Family History of ASD?</label>
+                    <select id="family" class="form-control" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Create Profile</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Student List -->
+        <div class="glass-panel" style="padding: 0; overflow-x: auto;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age/Sex</th>
+                        <th>Registered</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="students-body">
+                    <tr><td colspan="5" style="text-align:center; padding: 2rem;">Loading directory...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Student Details Modal Template (hidden placeholder) -->
+    <div id="student-details-modal" class="glass-panel" style="display: none; position: fixed; top: 5%; left: 10%; right: 10%; bottom: 5%; z-index: 1000; overflow-y: auto; background: rgba(15,23,42,0.95); border: 1px solid var(--accent-primary);">
+        <div class="container animate-fade-in relative">
+            <button class="btn btn-secondary" onclick="closeModal()" style="position:absolute; right: 2rem; top: 1rem;"><i data-lucide="x"></i> Close</button>
+            <h2 id="modal-student-name" class="text-gradient">Student Profile</h2>
+            <p id="modal-student-info" class="text-secondary mb-4"></p>
+            
+            <a id="run-screening-btn" href="#" class="btn btn-primary mb-4" style="text-decoration: none;">
+                <i data-lucide="play-circle"></i> Run New Screening
+            </a>
+
+            <h3>Screening History</h3>
+            <canvas id="historyChart" width="400" height="150" class="mb-4"></canvas>
+            <div id="history-container">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+    <div id="modal-backdrop" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.7); z-index:900;"></div>
+
+    <script src="/js/app.js?v=2"></script>
+    <script>
+        lucide.createIcons();
+        document.addEventListener('DOMContentLoaded', () => {
+            requireAuth();
+            loadStudents();
+            
+            document.getElementById('add-student-btn').addEventListener('click', () => {
+                document.getElementById('add-student-panel').style.display = 'block';
+            });
+            
+            document.getElementById('student-form').addEventListener('submit', createStudent);
+        });
+        
+        function closeModal() {
+            document.getElementById('student-details-modal').style.display = 'none';
+            document.getElementById('modal-backdrop').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
